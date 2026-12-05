@@ -66,4 +66,21 @@ Les résultats varient d'une exécution à l'autre : le GRU a donné entre 94,7 
 
 ## Limites
 
-- **Découpage au niveau du vers** : MetRec ne fournit
+- **Découpage au niveau du vers** : MetRec ne fournit pas d'identifiant de poème. Des vers différents d'un même poème (même mètre, même rime, même style) peuvent se trouver à la fois dans l'entraînement et dans le test, ce qui peut rendre le score optimiste. Cet effet n'a pas pu être mesuré.
+- Pas de prédiction de l'**époque historique** (absente du dataset).
+- 1 % des vers les plus longs sont tronqués à 85 caractères.
+- Un seul découpage et trois exécutions : pas d'intervalle de confiance.
+
+## Pistes d'amélioration
+
+- Découpage par poème si un identifiant est disponible
+- Comparaison avec un modèle pré-entraîné (par exemple AraBERT), après vérification de son traitement des diacritiques
+- Ajout de la prédiction de l'époque sur le dataset du challenge
+
+## Lancer le projet
+
+Ouvrir le notebook dans Google Colab avec un GPU (T4) et lancer *Restart session and run all* (environ 10 minutes). Le Drive sert à sauvegarder les modèles et les figures.
+
+## Technologies
+
+Python, PyTorch, scikit-learn, Hugging Face Datasets, matplotlib, seaborn
